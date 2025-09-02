@@ -1,0 +1,40 @@
+<?php
+include 'db.php';
+
+if (isset($_POST['submit'])) {
+    $name = $_POST['name'];
+    $matric = $_POST['matric'];
+    $email = $_POST['email'];
+
+    $sql = "INSERT INTO students (name, matric, email) VALUES ('$name', '$matric', '$email')";
+    if (mysqli_query($conn, $sql)) {
+        echo "<script>alert('Student Registered Successfully!'); window.location='index.php';</script>";
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+<body>
+    <h2>Register Student</h2>
+    <form method="POST">
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Matric Number:</label><br>
+        <input type="text" name="matric" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <button type="submit" name="submit">Register</button>
+    </form>
+    <br>
+    <a href="index.php">View Students</a>
+</body>
+</html>

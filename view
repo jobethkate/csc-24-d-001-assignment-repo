@@ -1,0 +1,24 @@
+<?php
+$conn = new mysqli("localhost", "root", "", "student_db");
+
+$result = $conn->query("SELECT * FROM student_records");
+
+echo "<table border='1' cellpadding='10'>
+<tr>
+<th>ID</th><th>Full Name</th><th>Email</th><th>Department</th><th>Matric Number</th><th>Action</th>
+</tr>";
+
+while ($row = $result->fetch_assoc()) {
+    echo "<tr>
+            <td>{$row['id']}</td>
+            <td>{$row['full_name']}</td>
+            <td>{$row['email']}</td>
+            <td>{$row['department']}</td>
+            <td>{$row['matric_number']}</td>
+            <td><a href='delete.php?id={$row['id']}'>Delete</a></td>
+          </tr>";
+}
+echo "</table>";
+
+$conn->close();
+?>
